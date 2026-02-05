@@ -1,13 +1,18 @@
-export default function Home() {
+const alerts = [
+  { id: 1, title: "Flash Flood Warning", region: "Uttarakhand", severity: "High" },
+  { id: 2, title: "Protest Expected", region: "Delhi", severity: "Medium" },
+  { id: 3, title: "Crime Advisory", region: "Goa", severity: "Low" },
+];
+export default function Alerts() {
   return (
-    <main style={{padding:40,fontFamily:'Arial'}}>
-      <h1>CheqWorld</h1>
-      <p><strong>Know before you go.</strong></p>
+    <main>
+      <h2>Alerts</h2>
       <ul>
-        <li>Weather & Floods</li>
-        <li>Protests & Rallies</li>
-        <li>Crime & Safety</li>
-        <li>Transport Disruptions</li>
+        {alerts.map(a => (
+          <li key={a.id}>
+            <strong>{a.title}</strong> — {a.region} — {a.severity}
+          </li>
+        ))}
       </ul>
     </main>
   );
